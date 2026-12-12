@@ -1,0 +1,98 @@
+@import 'katex/dist/katex.min.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --azota-primary: #1e3faf;
+  --azota-primary-hover: #1a3695;
+  --azota-primary-dark: #152b78;
+  --azota-border-color: #eaecf0;
+  --azota-font-size: 15px;
+}
+
+html {
+  font-size: var(--azota-font-size);
+}
+
+html.azota-clarity-crisp body {
+  -webkit-font-smoothing: antialiased;
+  font-weight: 500;
+}
+
+html.azota-border-light {
+  --azota-border-color: #f2f4f7;
+}
+html.azota-border-medium {
+  --azota-border-color: #d0d5dd;
+}
+html.azota-border-strong {
+  --azota-border-color: #98a2b3;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', Inter, system-ui, -apple-system, sans-serif;
+  background-color: #f4f6fb;
+  color: #101828;
+}
+
+/* Dark mode support matching Azota "Tối" mode */
+html.dark body {
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+
+html.dark .bg-white {
+  background-color: #1e293b !important;
+  color: #f1f5f9;
+}
+
+html.dark .bg-\[\#f4f6fb\],
+html.dark .bg-\[\#f9fafb\] {
+  background-color: #0f172a !important;
+}
+
+html.dark .bg-\[\#f5f7ff\],
+html.dark .bg-\[\#eef0fb\] {
+  background-color: #1e293b !important;
+}
+
+html.dark .text-\[\#101828\],
+html.dark .text-\[\#344054\] {
+  color: #f1f5f9 !important;
+}
+
+html.dark .text-\[\#475467\],
+html.dark .text-\[\#667085\] {
+  color: #94a3b8 !important;
+}
+
+html.dark .border-\[\#eaecf0\],
+html.dark .border-\[\#d0d5dd\],
+html.dark .border-\[\#f2f4f7\] {
+  border-color: #334155 !important;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #0f172a !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

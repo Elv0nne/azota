@@ -1,0 +1,63 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1917 >>
+stream
+BT
+/F1 11 Tf
+50 780 Td
+16 TL
+/F1 14 Tf (SO GD&DT HA NOI - DE KIEM TRA VAT LY 12) Tj /F1 11 Tf
+T* (Chu de: Dao dong co & Song co \(Thoi gian: 30 phut\)) Tj
+T* (Ma de: LY12PD - Hay dien dap an vao phieu tra loi ben phai) Tj
+T* (----------------------------------------------------------------) Tj
+T* (Cau 1: Mot vat dao dong dieu hoa voi phuong trinh x = 4cos\(2pi*t\) cm.) Tj
+T* (   Bien do dao dong cua vat la:) Tj
+T* (   A. 2 cm       B. 4 cm       C. 8 cm       D. 2pi cm) Tj
+T* (Cau 2: Tan so goc cua con lac lo xo gom lo xo do cung k va vat m la:) Tj
+T* (   A. sqrt\(k/m\)  B. sqrt\(m/k\)  C. 2pi*sqrt\(m/k\)  D. k/m) Tj
+T* (Cau 3: Chu ky dao dong cua con lac don dai l tai noi co gia toc g la:) Tj
+T* (   A. 2pi*sqrt\(g/l\)   B. 2pi*sqrt\(l/g\)   C. sqrt\(l/g\)   D. 1/\(2pi\)*sqrt\(g/l\)) Tj
+T* (Cau 4: Trong dao dong dieu hoa, gia toc bien thien nhu the nao so voi li do?) Tj
+T* (   A. Cung pha   B. Vuong pha   C. Nguoc pha   D. Lech pha pi/4) Tj
+T* (Cau 5: Co nang cua mot vat dao dong dieu hoa ti le voi:) Tj
+T* (   A. Bien do A  B. Binh phuong bien do A^2  C. Tan so f  D. Chu ky T) Tj
+T* (Cau 6: Hien tuong cong huong co xay ra khi:) Tj
+T* (   A. f_ngoai_luc = f_rieng   B. f_ngoai_luc > f_rieng) Tj
+T* (   C. Bien do giam dan        D. Vat dung yen) Tj
+T* (Cau 7: Song co truyen duoc trong moi truong nao sau day?) Tj
+T* (   A. Chan khong  B. Ran, long, khi  C. Chi chat khi  D. Chi chat ran) Tj
+T* (Cau 8: Buoc song lambda la quang duong song truyen di trong:) Tj
+T* (   A. 1 giay      B. Nua chu ky      C. 1 chu ky      D. 2 chu ky) Tj
+T* (Cau 9: Giao thoa hai song ket hop cung pha, cuc dai giao thoa tai diem co:) Tj
+T* (   A. d2 - d1 = k*lambda          B. d2 - d1 = \(k + 0.5\)*lambda) Tj
+T* (   C. d2 - d1 = \(2k + 1\)*lambda/4 D. d2 + d1 = k*lambda) Tj
+T* (Cau 10: Khoang cach giua hai nut song dung lien tiep la:) Tj
+T* (   A. lambda      B. lambda/2         C. lambda/4      D. 2*lambda) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000002210 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2280
+%%EOF
