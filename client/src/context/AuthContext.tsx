@@ -61,7 +61,13 @@ interface AuthContextValue {
   dateFormat: 'dd/mm/yyyy' | 'mm/dd/yyyy';
   setDateFormat: (fmt: 'dd/mm/yyyy' | 'mm/dd/yyyy') => void;
   login: (email: string, password: string) => Promise<User>;
-  register: (name: string, email: string, password: string, role: 'teacher' | 'student') => Promise<User>;
+  register: (
+    name: string,
+    email: string,
+    password: string,
+    role: 'teacher' | 'student',
+    extra?: { birthYear?: number; parentEmail?: string }
+  ) => Promise<User>;
   logout: () => void;
   switchRole: (targetRole?: 'teacher' | 'student') => Promise<User>;
   refreshUser: () => Promise<void>;
@@ -161,10 +167,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return res.user;
   };
 
-  const register = async (name: string, email: string, password: string, role: 'teacher' | 'student') => {
+  const register = async (
+    name: string,
+    email: string,
+    password: string,
+    role: 'teacher' | 'student',
+    extra?: { birthYear?: number; parentEmail?: string }
+  ) => {
     const res = await api<{ token: string; user: User }>('/auth/register', {
       method: 'POST',
-      body: JSON.stringify({ name, email, password, role }),
+      body: JSON.stringify({ name, email, password, role, ...extra }),
     });
     setToken(res.token);
     setUser(res.user);

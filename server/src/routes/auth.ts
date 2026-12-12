@@ -9,20 +9,26 @@ const USER_COLS =
   'id, name, email, role, student_code, avatar_color, username, dob, gender, school, phone, parent_phone, date_format, privacy_accepted_at, created_at';
 
 router.post('/register', (req, res) => {
-  const { name, email, password, role } = req.body as {
+  const { name, email, password, role, birthYear, parentEmail } = req.body as {
     name?: string;
     email?: string;
     password?: string;
     role?: 'teacher' | 'student';
+    birthYear?: number;
+    parentEmail?: string;
   };
   if (!name?.trim() || !email?.trim() || !password || password.length < 4) {
-    res.status(400).json({ error: 'Vui lòng nhập đầy đủ họ tên, email và mật khẩu (tối thiểu 4 ký tự).' });
+    res.status(400).json({ error: 'Vui lòng nhập đầy đủ họ tên, số điện thoại/email và mật khẩu.' });
     return;
   }
-  const cleanEmail = email.trim().toLowerCase();
-  const existing = db.prepare('SELECT id FROM users WHERE email = ?').get(cleanEmail);
+  const rawIdent = email.trim();
+  const isPhone = /^[0-9+\s]{8,15}$/.test(rawIdent);
+  const cleanEmail = isPhone ? `${rawIdent.replace(/\s+/g, '')}@phone.azota.vn` : rawIdent.toLowerCase();
+  const phoneVal = isPhone ? rawIdent.replace(/\s+/g, '') : '';
+
+  const existing = db.prepare('SELECT id FROM users WHERE email = ? OR (phone != "" AND phone = ?)').get(cleanEmail, phoneVal);
   if (existing) {
-    res.status(409).json({ error: 'Email này đã được đăng ký.' });
+    res.status(409).json({ error: 'Số điện thoại hoặc email này đã được đăng ký.' });
     return;
   }
 
@@ -35,11 +41,12 @@ router.post('/register', (req, res) => {
   const colors = ['#1e3faf', '#067647', '#2b3ba6', '#7c3aed', '#0284c7'];
   const avatarColor = colors[Math.floor(Math.random() * colors.length)];
   const username = cleanEmail.split('@')[0];
+  const dob = birthYear ? `${birthYear}-01-01` : '2008-05-14';
 
   const result = db
     .prepare(
-      `INSERT INTO users (name, email, password_hash, role, student_code, avatar_color, username, privacy_accepted_at, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      `INSERT INTO users (name, email, password_hash, role, student_code, avatar_color, username, dob, phone, parent_phone, privacy_accepted_at, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
     .run(
       name.trim(),
@@ -49,6 +56,9 @@ router.post('/register', (req, res) => {
       studentCode,
       avatarColor,
       username,
+      dob,
+      phoneVal,
+      parentEmail?.trim() || '',
       new Date().toISOString(),
       new Date().toISOString()
     );
@@ -62,14 +72,15 @@ router.post('/register', (req, res) => {
 router.post('/login', (req, res) => {
   const { email, password } = req.body as { email?: string; password?: string };
   if (!email?.trim() || !password) {
-    res.status(400).json({ error: 'Vui lòng nhập email và mật khẩu.' });
+    res.status(400).json({ error: 'Vui lòng nhập đầy đủ thông tin.' });
     return;
   }
+  const ident = email.trim().toLowerCase();
   const row = db
-    .prepare('SELECT * FROM users WHERE email = ?')
-    .get(email.trim().toLowerCase()) as any;
+    .prepare('SELECT * FROM users WHERE LOWER(email) = ? OR LOWER(username) = ? OR (phone != "" AND phone = ?)')
+    .get(ident, ident, email.trim()) as any;
   if (!row || !bcrypt.compareSync(password, row.password_hash)) {
-    res.status(401).json({ error: 'Email hoặc mật khẩu không chính xác.' });
+    res.status(401).json({ error: 'Tài khoản hoặc mật khẩu không chính xác.' });
     return;
   }
   const token = signToken(row.id);

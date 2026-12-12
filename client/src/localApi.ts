@@ -500,13 +500,24 @@ export async function localApi(path: string, options: RequestInit = {}): Promise
 
   // AUTH
   if (cleanPath === '/auth/login' && method === 'POST') {
-    const u = s.users.find((x) => x.email.toLowerCase() === String(body.email || '').trim().toLowerCase());
-    if (!u || u.password !== body.password) throw new Error('Email hoặc mật khẩu không chính xác.');
+    const ident = String(body.email || '').trim().toLowerCase();
+    const u = s.users.find(
+      (x) =>
+        x.email.toLowerCase() === ident ||
+        (x.username && x.username.toLowerCase() === ident) ||
+        (x.phone && x.phone === String(body.email || '').trim())
+    );
+    if (!u || u.password !== body.password) throw new Error('Tài khoản hoặc mật khẩu không chính xác.');
     return { token: `static-token-${u.id}`, user: u };
   }
   if (cleanPath === '/auth/register' && method === 'POST') {
-    const email = String(body.email || '').trim().toLowerCase();
-    if (s.users.some((x) => x.email === email)) throw new Error('Email này đã được đăng ký.');
+    const rawIdent = String(body.email || '').trim();
+    const isPhone = /^[0-9+\s]{8,15}$/.test(rawIdent);
+    const email = isPhone ? `${rawIdent.replace(/\s+/g, '')}@phone.azota.vn` : rawIdent.toLowerCase();
+    const phone = isPhone ? rawIdent.replace(/\s+/g, '') : '';
+    if (s.users.some((x) => x.email === email || (phone && x.phone === phone))) {
+      throw new Error('Số điện thoại hoặc email này đã được đăng ký.');
+    }
     const id = ++s.nextId;
     const role = body.role === 'teacher' ? 'teacher' : 'student';
     const user = {
@@ -518,6 +529,11 @@ export async function localApi(path: string, options: RequestInit = {}): Promise
       student_code: role === 'teacher' ? `GV${id}` : `10522${id}`,
       avatar_color: '#1e3faf',
       username: email.split('@')[0],
+      dob: body.birthYear ? `${body.birthYear}-01-01` : '2008-05-14',
+      gender: 'Nam',
+      school: '',
+      phone,
+      parent_phone: body.parentEmail || '',
       created_at: new Date().toISOString(),
     };
     s.users.push(user);
